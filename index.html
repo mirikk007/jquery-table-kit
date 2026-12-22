@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'self' about:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Table Kit · Таблица с быстрым поиском</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span class="logo"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 2H15L20 7V22H5Z M14 2V8H20 M8 12H16 M8 16H14" /></svg></span
+          >Table Kit
+        </div>
+        <small>Локальный режим</small>
+      </header>
+      <h1>Таблица с быстрым поиском</h1>
+      <p>Вставьте диапазон из таблицы. Отфильтруйте строки и скачайте все совпадения.</p>
+      <div id="alert" role="alert"></div>
+      <section>
+        <div class="line">
+          <h2>Исходные данные</h2>
+          <div class="group">
+            <label class="pick">Открыть TSV<input id="file" type="file" accept=".tsv,.txt" /></label
+            ><button id="apply">Обновить таблицу</button>
+          </div>
+        </div>
+        <textarea aria-label="Исходный TSV" rows="4" id="input" maxlength="2000000"></textarea>
+      </section>
+      <section id="results" aria-label="Результаты"></section>
+
+      <footer>
+        <span>На базе <a href="https://github.com/jquery/jquery">jquery/jquery</a></span
+        ><a href="https://github.com/mirikk007/jquery-table-kit">Код и инструкция ↗</a>
+      </footer>
+    </main>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="extension.js"></script>
+    <script src="helpers.js"></script>
+  </body>
+</html>
